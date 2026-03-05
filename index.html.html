@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URBAN GRAIL - Premium Streetwear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #18181b;
+            color: white;
+        }
+
+        .bebas {
+            font-family: 'Bebas Neue', sans-serif;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Auth Page Styles */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: black;
+        }
+
+        .auth-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.2;
+        }
+
+        .auth-bg-circle1 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 384px;
+            height: 384px;
+            background: #f97316;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .auth-bg-circle2 {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 384px;
+            height: 384px;
+            background: #ef4444;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: pulse 6s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .auth-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 500px;
+            padding: 24px;
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 48px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .auth-logo h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: white;
+            letter-spacing: -0.05em;
+            margin-bottom: 8px;
+        }
+
+        .auth-logo h2 {
+            font-size: 3.75rem;
+            font-weight: 900;
+            color: #f97316;
+            letter-spacing: -0.05em;
+        }
+
+        .auth-divider {
+            width: 96px;
+            height: 4px;
+            background: #f97316;
+            margin: 16px auto 0;
+        }
+
+        .auth-subtitle {
+            color: #9ca3af;
+            margin-top: 16px;
+            font-size: 0.875rem;
+            letter-spacing: 0.1em;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            background: #27272a;
+            color: #9ca3af;
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            background: #f97316;
+            color: black;
+        }
+
+        .auth-form {
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            color: #9ca3af;
+            font-size: 0.875rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .form-input {
+            width: 100%;
+            background: #18181b;
+            border: 2px solid #27272a;
+            color: white;
+            padding: 12px 16px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #f97316;
+        }
+
+        .form-input.error {
+            border-color: #ef4444;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.75rem;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .auth-btn {
+            width: 100%;
+            background: #f97316;
+            color: black;
+            font-weight: 900;
+            padding: 14px 24px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.125rem;
+            letter-spacing: 0.1em;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+
+        .auth-btn:hover {
+            background: #ea580c;
+            transform: scale(1.02);
+        }
+
+        .auth-btn:disabled {
+            background: #6b7280;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 16px;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .auth-link a {
+            color: #f97316;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .auth-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: black;
+            border-bottom: 2px solid #f97316;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 2.25rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            cursor: pointer;
+        }
+
+        .nav-logo .orange {
+            color: #f97316;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-link {
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            color: white;
+            cursor: pointer;
+            transition: color 0.3s;
+            background: none;
+            border: none;
+            padding: 8px 16px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #f97316;
+        }
+
+        .cart-btn {
+            position: relative;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 8px;
+            transition: color 0.3s;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #f97316;
+            color: black;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+
+        .user-info {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            margin-right: 16px;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: black;
+            border-left: 2px solid #f97316;
+            z-index: 100;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            padding: 20px;
+            border-bottom: 2px solid #27272a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-menu-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu-items {
+            padding: 20px;
+        }
+
+        .mobile-menu-item {
+            display: block;
+            width: 100%;
+            background: #27272a;
+            color: white;
+            border: none;
+            padding: 16px;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.3s;
+        }
+
+        .mobile-menu-item:hover {
+            background: #3f3f46;
+        }
+
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.7);
+            z-index: 99;
+        }
+
+        .mobile-overlay.open {
+            display: block;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .alert-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .alert-error {
+            background: #ef4444;
+            color: white;
+        }
+
+        .alert-info {
+            background: #3b82f6;
+            color: white;
+        }
+
+        /* Shop Header */
+        .shop-header {
+            background: black;
+            padding: 40px 24px 24px;
+            border-bottom: 2px solid #27272a;
+        }
+
+        .shop-header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .shop-title {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .gender-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .gender-btn {
+            background: #27272a;
+            color: #9ca3af;
+            border: 2px solid #27272a;
+            padding: 12px 48px;
+            font-size: 1.125rem;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gender-btn.active {
+            background: #f97316;
+            color: black;
+            border-color: #f97316;
+        }
+
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .category-btn {
+            background: #27272a;
+            color: #9ca3af;
+            border: none;
+            padding: 8px 20px;
+            font-size: 0.875rem;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active {
+            background: #f97316;
+            color: black;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto 32px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            background: #27272a;
+            border: 2px solid #27272a;
+            color: white;
+            padding: 12px 48px 12px 16px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #f97316;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        /* Products */
+        .products-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: black;
+            border: 2px solid #27272a;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            border-color: #f97316;
+            transform: translateY(-4px);
+        }
+
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #f97316;
+            color: black;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+        }
+
+        .gender-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: -0.025em;
+            margin-bottom: 8px;
+        }
+
+        .product-description {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            margin-bottom: 16px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #f97316;
+        }
+
+        .add-to-cart-btn {
+            background: #f97316;
+            color: black;
+            font-weight: bold;
+            padding: 8px 20px;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.05em;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #ea580c;
+            transform: scale(1.05);
+        }
+
+        /* Admin Dashboard */
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .dashboard-header {
+            margin-bottom: 32px;
+        }
+
+        .dashboard-title {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-subtitle {
+            color: #9ca3af;
+            font-size: 1.125rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: black;
+            border: 2px solid #27272a;
+            padding: 24px;
+            transition: border-color 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: #f97316;
+        }
+
+        .stat-label {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #f97316;
+        }
+
+        .stat-change {
+            color: #10b981;
+            font-size: 0.875rem;
+            margin-top: 8px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -0.025em;
+            margin-bottom: 16px;
+        }
+
+        .customers-table {
+            background: black;
+            border: 2px solid #27272a;
+            padding: 24px;
+            margin-bottom: 32px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #27272a;
+            color: #f97316;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #27272a;
+        }
+
+        tr:hover {
+            background: #27272a;
+        }
+
+        /* Cart & Orders - keeping existing styles */
+        .cart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        .cart-title {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            margin-bottom: 32px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-text {
+            color: #9ca3af;
+            font-size: 1.125rem;
+            margin-bottom: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .mobile-menu-btn { display: block; }
+            .mobile-menu { display: block; }
+            .shop-title { font-size: 2rem; }
+            .gender-toggle { flex-direction: column; gap: 12px; }
+            .gender-btn { padding: 14px 24px; width: 100%; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .products-container { padding: 24px 12px; }
+            .dashboard-title { font-size: 2rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .auth-logo h1 { font-size: 2.5rem; }
+            .auth-logo h2 { font-size: 2rem; }
+            .products-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Page -->
+    <div id="authPage" class="auth-page">
+        <div class="auth-bg">
+            <div class="auth-bg-circle1"></div>
+            <div class="auth-bg-circle2"></div>
+        </div>
+        <div class="auth-container">
+            <div class="auth-logo">
+                <h1 class="bebas">URBAN</h1>
+                <h2 class="bebas">GRAIL</h2>
+                <div class="auth-divider"></div>
+                <p class="auth-subtitle">STREETWEAR COLLECTIVE</p>
+            </div>
+
+            <div id="authAlert"></div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">LOGIN</button>
+                <button class="auth-tab" onclick="switchAuthTab('signup')">SIGN UP</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">EMAIL</label>
+                    <input type="email" id="loginEmail" class="form-input" placeholder="your@email.com" required>
+                    <div class="error-message" id="loginEmailError"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">PASSWORD</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required>
+                    <div class="error-message" id="loginPasswordError"></div>
+                </div>
+                <button type="submit" class="auth-btn bebas">LOGIN</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form hidden" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label class="form-label">FULL NAME *</label>
+                    <input type="text" id="signupName" class="form-input" placeholder="Juan Dela Cruz" required>
+                    <div class="error-message" id="signupNameError"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">EMAIL *</label>
+                    <input type="email" id="signupEmail" class="form-input" placeholder="your@email.com" required>
+                    <div class="error-message" id="signupEmailError"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">PASSWORD * (Min 6 characters)</label>
+                    <input type="password" id="signupPassword" class="form-input" placeholder="••••••••" required minlength="6">
+                    <div class="error-message" id="signupPasswordError"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">CONFIRM PASSWORD *</label>
+                    <input type="password" id="signupConfirmPassword" class="form-input" placeholder="••••••••" required>
+                    <div class="error-message" id="signupConfirmPasswordError"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">PHONE NUMBER *</label>
+                    <input type="tel" id="signupPhone" class="form-input" placeholder="09XX XXX XXXX" required pattern="[0-9]{11}">
+                    <div class="error-message" id="signupPhoneError"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">COMPLETE ADDRESS *</label>
+                    <input type="text" id="signupAddress" class="form-input" placeholder="Street, Barangay, City, Province" required>
+                    <div class="error-message" id="signupAddressError"></div>
+                </div>
+                <button type="submit" class="auth-btn bebas">CREATE ACCOUNT</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="hidden">
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="nav-logo bebas">
+                    URBAN <span class="orange">GRAIL</span> <span style="font-size: 1rem; color: #f97316;">ADMIN</span>
+                </h1>
+                <div class="nav-menu">
+                    <span class="user-info">Admin: <strong id="adminEmail"></strong></span>
+                    <button class="nav-link bebas active" onclick="showAdminSection('dashboard')">DASHBOARD</button>
+                    <button class="nav-link bebas" onclick="showAdminSection('customers')">CUSTOMERS</button>
+                    <button class="logout-btn" onclick="logout()">LOGOUT</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Stats -->
+        <div id="adminDashboardSection" class="dashboard">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title bebas">ADMIN DASHBOARD</h2>
+                <p class="dashboard-subtitle">Manage your Urban Grail store</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">TOTAL CUSTOMERS</div>
+                    <div class="stat-value"><span id="totalCustomers">0</span></div>
+                    <div class="stat-change">Registered users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">TOTAL ORDERS</div>
+                    <div class="stat-value"><span id="totalOrders">0</span></div>
+                    <div class="stat-change">All time orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">ACTIVE SESSIONS</div>
+                    <div class="stat-value"><span id="activeSessions">1</span></div>
+                    <div class="stat-change">Currently logged in</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">SYSTEM STATUS</div>
+                    <div class="stat-value" style="font-size: 2rem;">✅</div>
+                    <div class="stat-change" style="color: #10b981;">All systems operational</div>
+                </div>
+            </div>
+
+            <div class="customers-table">
+                <h3 class="section-title bebas">RECENT ACTIVITY</h3>
+                <p style="color: #9ca3af; margin-top: 8px;">Latest customer registrations and activity</p>
+            </div>
+        </div>
+
+        <!-- Customers Section -->
+        <div id="adminCustomersSection" class="dashboard hidden">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title bebas">CUSTOMER DATABASE</h2>
+                <p class="dashboard-subtitle">View and manage all registered customers</p>
+            </div>
+
+            <div class="customers-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>NAME</th>
+                            <th>EMAIL</th>
+                            <th>PHONE</th>
+                            <th>ADDRESS</th>
+                            <th>REGISTERED</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Interface -->
+    <div id="userInterface" class="hidden">
+        <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-header">
+                <h2 class="bebas" style="font-size: 1.5rem;">MENU</h2>
+                <button class="mobile-menu-close" onclick="closeMobileMenu()">✕</button>
+            </div>
+            <div class="mobile-menu-items">
+                <button class="mobile-menu-item bebas" onclick="showUserPage('shop'); closeMobileMenu();">SHOP</button>
+                <button class="mobile-menu-item" style="background: #ef4444;" onclick="logout()">LOGOUT</button>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="nav-logo bebas" onclick="showUserPage('shop')">
+                    URBAN <span class="orange">GRAIL</span>
+                </h1>
+                <div class="nav-menu">
+                    <span class="user-info">Welcome, <strong id="userName"></strong></span>
+                    <button class="nav-link bebas" onclick="showUserPage('shop')">SHOP</button>
+                    <button class="logout-btn" onclick="logout()">LOGOUT</button>
+                </div>
+                <button class="mobile-menu-btn" onclick="openMobileMenu()">☰</button>
+            </div>
+        </nav>
+
+        <!-- Shop Page -->
+        <div id="shopPage">
+            <div class="shop-header">
+                <div class="shop-header-content">
+                    <h2 class="shop-title bebas">SHOP COLLECTION</h2>
+                    
+                    <div class="gender-toggle">
+                        <button class="gender-btn bebas active" onclick="filterByGender('all')">ALL</button>
+                        <button class="gender-btn bebas" onclick="filterByGender('men')">MEN</button>
+                        <button class="gender-btn bebas" onclick="filterByGender('women')">WOMEN</button>
+                    </div>
+
+                    <div class="category-filter">
+                        <button class="category-btn active" onclick="filterByCategory('all')">ALL</button>
+                        <button class="category-btn" onclick="filterByCategory('HOODIES')">HOODIES</button>
+                        <button class="category-btn" onclick="filterByCategory('JACKETS')">JACKETS</button>
+                        <button class="category-btn" onclick="filterByCategory('SHIRTS')">SHIRTS</button>
+                        <button class="category-btn" onclick="filterByCategory('BOTTOMS')">BOTTOMS</button>
+                        <button class="category-btn" onclick="filterByCategory('SNEAKERS')">SNEAKERS</button>
+                        <button class="category-btn" onclick="filterByCategory('SLIPPERS')">SLIPPERS</button>
+                        <button class="category-btn" onclick="filterByCategory('ACCESSORIES')">ACCESSORIES</button>
+                    </div>
+
+                    <div class="search-bar">
+                        <input type="text" class="search-input" placeholder="Search products..." id="searchInput" oninput="searchProducts()">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="products-container">
+                <div class="products-grid" id="productsGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Products Data
+        const products = [
+            // Men's Products
+            {id: 1, name: 'OVERSIZED TECH HOODIE', price: 2499, image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80', category: 'HOODIES', gender: 'men', description: 'Premium heavyweight cotton blend'},
+            {id: 2, name: 'ZIP-UP FLEECE HOODIE', price: 2799, image: 'https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=800&q=80', category: 'HOODIES', gender: 'men', description: 'Comfortable fleece with full-zip'},
+            {id: 3, name: 'BOMBER JACKET', price: 4299, image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&q=80', category: 'JACKETS', gender: 'men', description: 'Classic bomber with satin finish'},
+            {id: 4, name: 'VINTAGE WASH TEE', price: 1299, image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&q=80', category: 'SHIRTS', gender: 'men', description: 'Soft cotton with graphics'},
+            {id: 5, name: 'GRAPHIC OVERSIZED TEE', price: 1499, image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80', category: 'SHIRTS', gender: 'men', description: 'Bold graphic print on cotton'},
+            {id: 6, name: 'CARGO TACTICAL PANTS', price: 3299, image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800&q=80', category: 'BOTTOMS', gender: 'men', description: 'Military-inspired street fit'},
+            {id: 7, name: 'RELAXED DENIM', price: 2999, image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=800&q=80', category: 'BOTTOMS', gender: 'men', description: 'Wide leg with raw hem'},
+            {id: 8, name: 'JOGGER PANTS', price: 2199, image: 'https://images.unsplash.com/photo-1555689502-c4b22d76c56f?w=800&q=80', category: 'BOTTOMS', gender: 'men', description: 'Comfortable tapered fit'},
+            {id: 9, name: 'CLASSIC WHITE SNEAKERS', price: 3999, image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&q=80', category: 'SNEAKERS', gender: 'men', description: 'Clean white leather versatile style'},
+            {id: 10, name: 'HIGH-TOP BASKETBALL', price: 5299, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80', category: 'SNEAKERS', gender: 'men', description: 'Performance with ankle support'},
+            {id: 11, name: 'SPORT SLIDES', price: 1299, image: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?w=800&q=80', category: 'SLIPPERS', gender: 'men', description: 'Comfortable foam with arch support'},
+            {id: 12, name: 'BASEBALL CAP', price: 899, image: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&q=80', category: 'ACCESSORIES', gender: 'men', description: 'Classic 6-panel adjustable cap'},
+            {id: 13, name: 'BACKPACK URBAN', price: 2499, image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80', category: 'ACCESSORIES', gender: 'men', description: 'Spacious with laptop compartment'},
+            // Women's Products
+            {id: 14, name: 'CROPPED HOODIE', price: 2299, image: 'https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=800&q=80', category: 'HOODIES', gender: 'women', description: 'Trendy cropped fit with soft fabric'},
+            {id: 15, name: 'OVERSIZED HOODIE', price: 2499, image: 'https://images.unsplash.com/photo-1620799139507-2a76f79a2f4d?w=800&q=80', category: 'HOODIES', gender: 'women', description: 'Cozy oversized streetwear style'},
+            {id: 16, name: 'DENIM JACKET', price: 3799, image: 'https://images.unsplash.com/photo-1551537482-f2075a1d41f2?w=800&q=80', category: 'JACKETS', gender: 'women', description: 'Classic denim with modern fit'},
+            {id: 17, name: 'PUFFER JACKET', price: 4599, image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=800&q=80', category: 'JACKETS', gender: 'women', description: 'Warm puffer with sleek design'},
+            {id: 18, name: 'CROP TOP BASIC', price: 899, image: 'https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?w=800&q=80', category: 'SHIRTS', gender: 'women', description: 'Essential crop top in soft cotton'},
+            {id: 19, name: 'GRAPHIC TEE OVERSIZED', price: 1399, image: 'https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?w=800&q=80', category: 'SHIRTS', gender: 'women', description: 'Relaxed fit with bold graphics'},
+            {id: 20, name: 'RIBBED LONG SLEEVE', price: 1599, image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80', category: 'SHIRTS', gender: 'women', description: 'Fitted ribbed long sleeve top'},
+            {id: 21, name: 'HIGH-WAIST JEANS', price: 2799, image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800&q=80', category: 'BOTTOMS', gender: 'women', description: 'Flattering high-waist skinny jeans'},
+            {id: 22, name: 'WIDE LEG PANTS', price: 2999, image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80', category: 'BOTTOMS', gender: 'women', description: 'Flowy wide leg trousers'},
+            {id: 23, name: 'YOGA LEGGINGS', price: 1999, image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=800&q=80', category: 'BOTTOMS', gender: 'women', description: 'High-waist activewear leggings'},
+            {id: 24, name: 'BIKE SHORTS', price: 1299, image: 'https://images.unsplash.com/photo-1594882645126-14020914d58d?w=800&q=80', category: 'BOTTOMS', gender: 'women', description: 'Comfortable athletic bike shorts'},
+            {id: 25, name: 'WHITE PLATFORM SNEAKERS', price: 4299, image: 'https://images.unsplash.com/photo-1560343090-f0409e92791a?w=800&q=80', category: 'SNEAKERS', gender: 'women', description: 'Trendy platform chunky sneakers'},
+            {id: 26, name: 'RUNNING SHOES', price: 3999, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80', category: 'SNEAKERS', gender: 'women', description: 'Lightweight cushioned runners'},
+            {id: 27, name: 'CANVAS SNEAKERS', price: 2299, image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800&q=80', category: 'SNEAKERS', gender: 'women', description: 'Classic canvas low-tops'},
+            {id: 28, name: 'FUZZY SLIPPERS', price: 999, image: 'https://images.unsplash.com/photo-1631545805054-83f8d0fc170e?w=800&q=80', category: 'SLIPPERS', gender: 'women', description: 'Soft fuzzy home slippers'},
+            {id: 29, name: 'SLIDE SANDALS', price: 1499, image: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?w=800&q=80', category: 'SLIPPERS', gender: 'women', description: 'Comfortable slide sandals'},
+            {id: 30, name: 'BUCKET HAT', price: 799, image: 'https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800&q=80', category: 'ACCESSORIES', gender: 'women', description: 'Trendy bucket hat'},
+            {id: 31, name: 'CROSSBODY BAG', price: 1799, image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800&q=80', category: 'ACCESSORIES', gender: 'women', description: 'Compact crossbody for essentials'},
+            {id: 32, name: 'MINI BACKPACK', price: 1999, image: 'https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=800&q=80', category: 'ACCESSORIES', gender: 'women', description: 'Cute mini backpack'}
+        ];
+
+        // Admin Email (ONLY this email can access admin)
+        const ADMIN_EMAIL = 'sanchezram447@gmail.com';
+
+        // User Database (stored in localStorage)
+        let users = JSON.parse(localStorage.getItem('urbangrail_users') || '[]');
+        let currentUser = null;
+        let currentGenderFilter = 'all';
+        let currentCategoryFilter = 'all';
+        let searchQuery = '';
+
+        // Initialize
+        function init() {
+            // Check if already logged in
+            const savedSession = localStorage.getItem('urbangrail_session');
+            if (savedSession) {
+                const session = JSON.parse(savedSession);
+                const user = users.find(u => u.email === session.email);
+                if (user) {
+                    currentUser = user;
+                    if (user.email === ADMIN_EMAIL) {
+                        showAdminDashboard();
+                    } else {
+                        showUserInterface();
+                    }
+                    return;
+                }
+            }
+            renderProducts();
+        }
+
+        // Auth Functions
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const tabs = document.querySelectorAll('.auth-tab');
+
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            clearAuthAlerts();
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            } else {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            clearAuthAlerts();
+
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+
+            // Find user
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (!user) {
+                showAuthAlert('Invalid email or password', 'error');
+                return;
+            }
+
+            // Login successful
+            currentUser = user;
+            localStorage.setItem('urbangrail_session', JSON.stringify({ email: user.email }));
+
+            if (user.email === ADMIN_EMAIL) {
+                showAdminDashboard();
+            } else {
+                showUserInterface();
+            }
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            clearAuthAlerts();
+
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            const phone = document.getElementById('signupPhone').value.trim();
+            const address = document.getElementById('signupAddress').value.trim();
+
+            // Validation
+            if (password !== confirmPassword) {
+                showAuthAlert('Passwords do not match', 'error');
+                document.getElementById('signupConfirmPasswordError').textContent = 'Passwords do not match';
+                document.getElementById('signupConfirmPasswordError').classList.add('show');
+                return;
+            }
+
+            if (password.length < 6) {
+                showAuthAlert('Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            if (phone.length !== 11) {
+                showAuthAlert('Phone number must be 11 digits', 'error');
+                return;
+            }
+
+            // Check if email already exists
+            if (users.find(u => u.email === email)) {
+                showAuthAlert('Email already registered. Please login.', 'error');
+                return;
+            }
+
+            // Create new user
+            const newUser = {
+                id: 'USR-' + Date.now(),
+                name,
+                email,
+                password, // In production, this should be hashed!
+                phone,
+                address,
+                registeredDate: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('urbangrail_users', JSON.stringify(users));
+
+            showAuthAlert('Account created successfully! Please login.', 'success');
+            
+            // Clear form and switch to login
+            document.getElementById('signupForm').reset();
+            setTimeout(() => {
+                switchAuthTab('login');
+                document.getElementById('loginEmail').value = email;
+            }, 2000);
+        }
+
+        function showAdminDashboard() {
+            document.getElementById('authPage').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            document.getElementById('adminEmail').textContent = currentUser.email;
+            
+            updateAdminStats();
+            renderCustomersTable();
+        }
+
+        function showUserInterface() {
+            document.getElementById('authPage').classList.add('hidden');
+            document.getElementById('userInterface').classList.remove('hidden');
+            document.getElementById('userName').textContent = currentUser.name;
+            renderProducts();
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('urbangrail_session');
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('userInterface').classList.add('hidden');
+            document.getElementById('authPage').classList.remove('hidden');
+            clearAuthAlerts();
+        }
+
+        function showAuthAlert(message, type) {
+            const alertDiv = document.getElementById('authAlert');
+            alertDiv.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+        }
+
+        function clearAuthAlerts() {
+            document.getElementById('authAlert').innerHTML = '';
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.classList.remove('show');
+                el.textContent = '';
+            });
+        }
+
+        // Admin Functions
+        function showAdminSection(section) {
+            document.querySelectorAll('#adminDashboard .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            document.getElementById('adminDashboardSection').classList.add('hidden');
+            document.getElementById('adminCustomersSection').classList.add('hidden');
+
+            if (section === 'dashboard') {
+                document.getElementById('adminDashboardSection').classList.remove('hidden');
+            } else if (section === 'customers') {
+                document.getElementById('adminCustomersSection').classList.remove('hidden');
+                renderCustomersTable();
+            }
+        }
+
+        function updateAdminStats() {
+            const customerUsers = users.filter(u => u.email !== ADMIN_EMAIL);
+            document.getElementById('totalCustomers').textContent = customerUsers.length;
+            document.getElementById('totalOrders').textContent = '0'; // Will be implemented with orders
+        }
+
+        function renderCustomersTable() {
+            const tbody = document.getElementById('customersTableBody');
+            const customerUsers = users.filter(u => u.email !== ADMIN_EMAIL);
+
+            if (customerUsers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #9ca3af;">No customers yet</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = customerUsers.map(user => `
+                <tr>
+                    <td style="color: #f97316; font-weight: bold;">${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.phone}</td>
+                    <td>${user.address}</td>
+                    <td>${new Date(user.registeredDate).toLocaleDateString()}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Product Functions
+        function filterByGender(gender) {
+            currentGenderFilter = gender;
+            document.querySelectorAll('.gender-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProducts();
+        }
+
+        function filterByCategory(category) {
+            currentCategoryFilter = category;
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProducts();
+        }
+
+        function searchProducts() {
+            searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            renderProducts();
+        }
+
+        function getFilteredProducts() {
+            return products.filter(product => {
+                const matchesGender = currentGenderFilter === 'all' || product.gender === currentGenderFilter;
+                const matchesCategory = currentCategoryFilter === 'all' || product.category === currentCategoryFilter;
+                const matchesSearch = searchQuery === '' || 
+                    product.name.toLowerCase().includes(searchQuery) ||
+                    product.description.toLowerCase().includes(searchQuery);
+                
+                return matchesGender && matchesCategory && matchesSearch;
+            });
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const filteredProducts = getFilteredProducts();
+
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-icon">🔍</div>
+                        <p class="empty-text">No products found</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                        <div class="product-badge">${product.category}</div>
+                        <div class="gender-badge">${product.gender === 'men' ? "MEN'S" : "WOMEN'S"}</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name bebas">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-footer">
+                            <span class="product-price">₱${product.price.toLocaleString()}</span>
+                            <button class="add-to-cart-btn" onclick="alert('Product added! (Cart feature coming soon)')">ADD</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Mobile Menu
+        function openMobileMenu() {
+            document.getElementById('mobileMenu').classList.add('open');
+            document.getElementById('mobileOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.getElementById('mobileOverlay').classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showUserPage(page) {
+            // User page navigation (to be implemented)
+        }
+
+        // Initialize
+        init();
+    </script>
+</body>
+</html>
